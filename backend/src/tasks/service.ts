@@ -73,12 +73,15 @@ export async function createTask(
   const project = await findProject(db, projectId);
   const body = parse(createTaskBody, input);
   const task = await db.transaction().execute(async (trx) => {
-    const { number } = await trx
+    const counter = await trx
       .updateTable('projects')
       .set((eb) => ({ next_task_number: eb('next_task_number', '+', 1) }))
       .where('id', '=', project.id)
       .returning((eb) => eb('next_task_number', '-', 1).as('number'))
-      .executeTakeFirstOrThrow();
+      .executeTakeFirst();
+    // The project was deleted after findProject found it.
+    if (!counter) throw new ApiError(404, 'not_found');
+    const { number } = counter;
     return trx
       .insertInto('tasks')
       .values({
@@ -124,8 +127,15 @@ export async function updateTask(
   return toTask({ ...updated, project_key: existing.project_key });
 }
 
-/** Deletes a task. Its number is never handed out again. */
+/**
+ * Deletes a task. Its number is never handed out again. When two deletes race, only the one that
+ * removed the row succeeds; the other answers 404.
+ */
 export async function deleteTask(db: Kysely<Database>, taskId: string): Promise<void> {
   const task = await findTask(db, taskId);
-  await db.deleteFrom('tasks').where('id', '=', task.id).execute();
+  const { numDeletedRows } = await db
+    .deleteFrom('tasks')
+    .where('id', '=', task.id)
+    .executeTakeFirstOrThrow();
+  if (numDeletedRows === 0n) throw new ApiError(404, 'not_found');
 }

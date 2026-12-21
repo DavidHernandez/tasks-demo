@@ -4,6 +4,10 @@ import { ApiError } from './http/errors.js';
 
 const name = z.string().trim().min(1).max(200);
 const title = z.string().trim().min(1).max(255);
+/**
+ * Descriptions are Markdown, so whitespace is kept as sent. Lengths are counted in UTF-16 code
+ * units (JavaScript string length), like the web UI's `maxlength`.
+ */
 const description = z.string().max(10_000);
 
 /** Body for creating a project. The key is normalized and checked separately. */
@@ -64,7 +68,10 @@ export const updateTaskBody = z
   })
   .refine((fields) => Object.values(fields).some((value) => value !== undefined));
 
-/** Parses `input` with `schema`, or throws 400 `invalid_request`. */
+/**
+ * Parses `input` with `schema`, or throws 400 `invalid_request`. A missing body (no JSON
+ * content type, or `null`) is parsed as `{}`, so it fails like an empty object.
+ */
 export function parse<T extends z.ZodType>(schema: T, input: unknown): z.infer<T> {
   const result = schema.safeParse(input ?? {});
   if (!result.success) throw new ApiError(400, 'invalid_request');

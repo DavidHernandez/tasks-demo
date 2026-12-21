@@ -1,6 +1,6 @@
 ---
-name: review
-description: "Revisa el código que implementa una spec con tres agentes revisores, en un informe. Úsalo cuando pidan revisar una spec de openspec/specs/ o lancen /review <spec>."
+name: review-spec
+description: "Revisa el código que implementa una spec con tres agentes revisores, en un informe. Úsalo cuando pidan revisar una spec de openspec/specs/ o lancen /review-spec <spec>."
 argument-hint: "<spec>"
 ---
 Revisa el código que implementa la spec indicada: $ARGUMENTS

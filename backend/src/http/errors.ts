@@ -20,7 +20,9 @@ export const apiNotFound: RequestHandler = (_req, res) => {
 
 /**
  * Express error middleware: ApiError becomes its status and code, a malformed JSON body becomes
- * 400 `invalid_request`, anything else is logged and answered with 500.
+ * 400 `invalid_request`, any other body-parser error (too large: 413, unsupported charset or
+ * encoding: 415) keeps its status with `invalid_request`, and anything else is logged and
+ * answered with 500.
  */
 export const apiErrorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error instanceof ApiError) {
@@ -29,6 +31,11 @@ export const apiErrorHandler: ErrorRequestHandler = (error, _req, res, _next) =>
   }
   if ((error as { type?: string }).type === 'entity.parse.failed') {
     res.status(400).json({ error: 'invalid_request' });
+    return;
+  }
+  const { status, expose } = error as { status?: unknown; expose?: unknown };
+  if (expose === true && typeof status === 'number' && status >= 400 && status < 500) {
+    res.status(status).json({ error: 'invalid_request' });
     return;
   }
   console.error(error);
