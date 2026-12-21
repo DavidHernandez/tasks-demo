@@ -1,0 +1,14 @@
+# Keeps secrets, dependencies, build output and tooling out of the dev image's build context.
+.git
+**/node_modules
+**/dist
+coverage
+**/.env
+**/.env.*
+!**/.env.example
+openspec
+.claude
+.agents
+.github
+*.log
+**/*.tgz

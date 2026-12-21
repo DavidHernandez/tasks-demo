@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "types": ["vite/client"],
+    // @tasks/shared ships TypeScript sources, which API Extractor can't bundle as a package:
+    // its declarations are emitted with the package's and bundled like local files.
+    "paths": { "@tasks/shared": ["../shared/src/index.ts"] }
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue", "../shared/src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts", "src/testing/**", "../shared/src/**/*.test.ts"]
+}

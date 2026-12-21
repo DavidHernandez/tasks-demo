@@ -1,0 +1,50 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Work comes from the Work Tracker (worktracker MCP), project "tasks", client "Digital Tack".
+  Each change implements exactly one tracker task (IDs like T-0029).
+
+rules:
+  proposal:
+    - State the tracker task ID (e.g. T-0029) and its title at the top of the proposal
+    - Name the change after the task, e.g. t-0029-repo-setup
+
+operations:
+  apply:
+    guidance:
+      - Before starting, set the tracker task to in-progress
+  archive:
+    guidance:
+      - After archiving, set the tracker task to done and add a short note to it
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

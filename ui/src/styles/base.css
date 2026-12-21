@@ -1,0 +1,63 @@
+/*
+ * The app-wide rules the @tasks/ui components rely on, scoped to their roots (`.tasks-ui`) so the
+ * package doesn't restyle the host's own markup. `:where()` keeps the specificity of a plain
+ * element or class selector: a component's own styles, and the host's, still override these.
+ * The values match the web app's global styles.
+ */
+.tasks-ui {
+  font-family: system-ui, sans-serif;
+  color: #1f2328;
+}
+:where(.tasks-ui) a {
+  color: #0969da;
+}
+:where(.tasks-ui) table {
+  border-collapse: collapse;
+  width: 100%;
+}
+:where(.tasks-ui) th,
+:where(.tasks-ui) td {
+  text-align: left;
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid #d0d7de;
+}
+:where(.tasks-ui) label {
+  display: block;
+  margin: 0.6rem 0 0.2rem;
+  font-weight: 600;
+}
+:where(.tasks-ui) input[type='text'],
+:where(.tasks-ui) input[type='date'],
+:where(.tasks-ui) textarea,
+:where(.tasks-ui) select {
+  font: inherit;
+  padding: 0.3rem;
+  min-width: 16rem;
+}
+:where(.tasks-ui) textarea {
+  width: 100%;
+  min-height: 6rem;
+}
+:where(.tasks-ui) button {
+  font: inherit;
+  margin-top: 0.6rem;
+}
+:where(.tasks-ui) .error {
+  color: #cf222e;
+}
+:where(.tasks-ui) .hint {
+  color: #59636e;
+  font-size: 0.9em;
+}
+:where(.tasks-ui) .badge {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 1rem;
+  background: #eaeef2;
+  font-size: 0.85em;
+}
+:where(.tasks-ui) .actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
